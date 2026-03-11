@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Application History{% endblock %}
+{% block content %}
+<h2>My Placement History</h2>
+<table>
+    <tr>
+        <th>Drive</th>
+        <th>Company</th>
+        <th>Applied On</th>
+        <th>Outcome</th>
+    </tr>
+    {% for a in applications %}
+    <tr>
+        <td>{{ a.drive.title }}</td>
+        <td>{{ a.drive.company.name }}</td>
+        <td>{{ a.applied_on.strftime('%d-%m-%Y') }}</td>
+        <td><b>{{ a.status | upper }}</b></td>
+    </tr>
+    {% endfor %}
+</table>
+{% if not applications %}
+<p>No completed applications in history yet.</p>
+{% endif %}
+{% endblock %}

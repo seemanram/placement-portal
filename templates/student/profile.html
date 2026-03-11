@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<h2>My Profile</h2>
+<form method="POST" enctype="multipart/form-data">
+    <div>
+        <label>Full Name</label>
+        <input type="text" name="name" value="{{ student.full_name }}" required>
+    </div>
+    <div>
+        <label>Roll Number</label>
+        <input type="text" value="{{ student.roll_number }}" disabled>
+    </div>
+    <div>
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ student.phone }}">
+    </div>
+    <div>
+        <label>Department / Branch</label>
+        <input type="text" name="branch" value="{{ student.department }}">
+    </div>
+    <div>
+        <label>CGPA</label>
+        <input type="number" name="cgpa" step="0.01" min="0" max="10" value="{{ student.cgpa }}">
+    </div>
+    <div>
+        <label>Upload Resume</label>
+        <input type="file" name="resume" accept=".pdf,.doc,.docx">
+        {% if student.resume_file %}
+        <p>Current: <a href="{{ url_for('download_resume', filename=student.resume_file) }}">{{ student.resume_file
+                }}</a></p>
+        {% endif %}
+    </div>
+    <button type="submit" class="btn">Save Profile</button>
+</form>
+{% endblock %}

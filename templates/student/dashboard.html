@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<h2>Hello, {{ student.full_name }}!</h2>
+<p>Roll No: {{ student.roll_number }} | Department: {{ student.department }} | CGPA: {{ student.cgpa }}</p>
+<table style="width:auto;">
+    <tr>
+        <th>Open Drives</th>
+        <th>My Applications</th>
+        <th>Selected</th>
+    </tr>
+    <tr>
+        <td>{{ drives|length }}</td>
+        <td>{{ my_apps|length }}</td>
+        <td>{{ my_apps|selectattr('status', 'equalto', 'selected')|list|length }}</td>
+    </tr>
+</table>
+
+<h3>Available Placement Drives</h3>
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Company</th>
+        <th>Location</th>
+        <th>Package</th>
+        <th>Min CGPA</th>
+        <th>Last Date</th>
+        <th>Action</th>
+    </tr>
+    {% for d in drives %}
+    <tr>
+        <td>{{ d.title }}</td>
+        <td>{{ d.company.name }}</td>
+        <td>{{ d.job_location }}</td>
+        <td>{{ d.package }}</td>
+        <td>{{ d.min_cgpa }}</td>
+        <td>{{ d.last_date }}</td>
+        <td>
+            {% if d.id in applied_ids %}
+            <b>Applied</b>
+            {% else %}
+            <a href="{{ url_for('apply_drive', drive_id=d.id) }}" class="btn">Apply</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% if not drives %}
+<p>No drives available right now.</p>
+{% endif %}
+
+<h3>My Applications</h3>
+<table>
+    <tr>
+        <th>Drive</th>
+        <th>Company</th>
+        <th>Applied On</th>
+        <th>Status</th>
+    </tr>
+    {% for a in my_apps %}
+    <tr>
+        <td>{{ a.drive.title }}</td>
+        <td>{{ a.drive.company.name }}</td>
+        <td>{{ a.applied_on.strftime('%d-%m-%Y') }}</td>
+        <td>{{ a.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% if not my_apps %}
+<p>You have not applied to any drives yet.</p>
+{% endif %}
+{% endblock %}

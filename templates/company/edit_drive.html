@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Edit Drive{% endblock %}
+{% block content %}
+<h2>Edit: {{ drive.title }}</h2>
+<form method="POST">
+    <div>
+        <label>Job Title</label>
+        <input type="text" name="title" value="{{ drive.title }}" required>
+    </div>
+    <div>
+        <label>Job Description</label>
+        <textarea name="description" rows="3">{{ drive.job_desc }}</textarea>
+    </div>
+    <div>
+        <label>Eligibility Criteria</label>
+        <textarea name="eligibility" rows="2">{{ drive.eligibility }}</textarea>
+    </div>
+    <div>
+        <label>Minimum CGPA</label>
+        <input type="number" name="min_cgpa" step="0.1" min="0" max="10" value="{{ drive.min_cgpa }}">
+    </div>
+    <div>
+        <label>Location</label>
+        <input type="text" name="location" value="{{ drive.job_location }}">
+    </div>
+    <div>
+        <label>Salary / Package</label>
+        <input type="text" name="salary" value="{{ drive.package }}">
+    </div>
+    <div>
+        <label>Application Last Date</label>
+        <input type="date" name="deadline" value="{{ drive.last_date }}" required>
+    </div>
+    <button type="submit" class="btn">Save Changes</button>
+    <a href="{{ url_for('company_drives') }}" class="btn">Cancel</a>
+</form>
+{% endblock %}

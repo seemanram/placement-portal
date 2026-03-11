@@ -1,0 +1,135 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    color: black;
+    font-family: sans-serif;
+}
+
+.navbar {
+    background: black;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-logo {
+    color: white;
+    font-size: 1.3em;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar a,
+.nav-link {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+}
+
+.navbar a:hover,
+.nav-link:hover {
+    text-decoration: underline;
+}
+
+.username-text {
+    color: lightgray;
+    margin-right: 15px;
+}
+
+.container {
+    flex: 1;
+    max-width: 900px;
+    width: 100%;
+    margin: 20px auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-top: auto;
+}
+
+h1,
+h2,
+h3 {
+    border-bottom: 1px solid black;
+    padding-bottom: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table,
+th,
+td {
+    border: 1px solid black;
+}
+
+th,
+td {
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background: black;
+    color: white;
+}
+
+form {
+    border: 1px solid black;
+    padding: 15px;
+    max-width: 450px;
+    background: white;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 5px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    border: 1px solid black;
+    box-sizing: border-box;
+}
+
+.btn {
+    background: white;
+    color: black;
+    border: 1px solid black;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: black;
+    color: white;
+}
+
+.alert {
+    border: 1px solid black;
+    padding: 10px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    background: #f5f5f5;
+}

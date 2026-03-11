@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Create Account{% endblock %}
+{% block content %}
+
+<h2>Create a new account</h2>
+
+<form method="POST">
+
+    <div>
+        <label>I am registering as a:</label><br>
+        <select name="role" id="roleDropdown" onchange="showHideFields()">
+            <option value="student">Student</option>
+            <option value="company">Company / Recruiter</option>
+        </select>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Choose a username</label><br>
+        <input type="text" name="username" required>
+    </div>
+    <div>
+        <label>Email address</label><br>
+        <input type="email" name="email" required>
+    </div>
+    <div>
+        <label>Set a password</label><br>
+        <input type="password" name="password" required>
+    </div>
+
+    <br>
+
+    <div id="stuSection">
+        <h3>Student Details</h3>
+        <div>
+            <label>Your Full Name</label><br>
+            <input type="text" name="student_name" id="s_name" required>
+        </div>
+        <div>
+            <label>Roll Number</label><br>
+            <input type="text" name="roll_number" id="s_roll" required>
+        </div>
+    </div>
+
+    <div id="compSection" style="display:none;">
+        <h3>Company Details</h3>
+        <div>
+            <label>Company Name</label><br>
+            <input type="text" name="company_name" id="c_name">
+        </div>
+        <div>
+            <label>HR Contact Name</label><br>
+            <input type="text" name="hr_name" id="c_hr">
+        </div>
+        <div>
+            <label>HR Email</label><br>
+            <input type="email" name="hr_email" id="c_hr_email">
+        </div>
+    </div>
+
+    <br>
+    <button type="submit" class="btn">Register</button>
+</form>
+
+<br>
+<p>Already registered? <a href="{{ url_for('login') }}">Login here</a></p>
+
+<script>
+    function showHideFields() {
+        var picked = document.getElementById('roleDropdown').value;
+        var studentDiv = document.getElementById('stuSection');
+        var compDiv = document.getElementById('compSection');
+
+        var sName = document.getElementById('s_name');
+        var sRoll = document.getElementById('s_roll');
+        var cName = document.getElementById('c_name');
+        var cHR = document.getElementById('c_hr');
+        var cHREmail = document.getElementById('c_hr_email');
+
+        if (picked == 'company') {
+            studentDiv.style.display = 'none';
+            compDiv.style.display = 'block';
+            sName.required = false;
+            sRoll.required = false;
+            cName.required = true;
+            cHR.required = true;
+            cHREmail.required = true;
+        } else {
+            studentDiv.style.display = 'block';
+            compDiv.style.display = 'none';
+            sName.required = true;
+            sRoll.required = true;
+            cName.required = false;
+            cHR.required = false;
+            cHREmail.required = false;
+        }
+    }
+</script>
+
+{% endblock %}

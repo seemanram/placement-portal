@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Admin - Overview{% endblock %}
+{% block content %}
+
+<h2>Admin Overview</h2>
+<p>Welcome back, Admin. Here is a quick summary of the portal.</p>
+
+<table style="width:auto; margin-bottom:25px;">
+    <tr>
+        <th>Students Registered</th>
+        <th>Companies Registered</th>
+        <th>Total Drives</th>
+        <th>Total Applications</th>
+    </tr>
+    <tr>
+        <td>{{ students|length }}</td>
+        <td>{{ companies|length }}</td>
+        <td>{{ drives|length }}</td>
+        <td>{{ applications|length }}</td>
+    </tr>
+</table>
+
+<h3>Go to:</h3>
+<ul>
+    <li><a href="{{ url_for('admin_companies') }}">Company Registrations</a> - approve, reject, blacklist companies</li>
+    <li><a href="{{ url_for('admin_students') }}">Student Accounts</a> - view, blacklist, or delete student records</li>
+    <li><a href="{{ url_for('admin_drives') }}">Placement Drives</a> - approve or reject drives posted by companies</li>
+    <li><a href="{{ url_for('admin_applications') }}">All Applications</a> - see every application across all drives
+    </li>
+</ul>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}All Applications{% endblock %}
+{% block content %}
+<h2>All Student Applications</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Student</th>
+        <th>Roll No</th>
+        <th>Drive</th>
+        <th>Company</th>
+        <th>Applied On</th>
+        <th>Status</th>
+    </tr>
+    {% for a in applications %}
+    <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.student.full_name }}</td>
+        <td>{{ a.student.roll_number }}</td>
+        <td>{{ a.drive.title }}</td>
+        <td>{{ a.drive.company.name }}</td>
+        <td>{{ a.applied_on.strftime('%d-%m-%Y') }}</td>
+        <td>{{ a.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% if not applications %}
+<p>No applications submitted yet.</p>
+{% endif %}
+{% endblock %}

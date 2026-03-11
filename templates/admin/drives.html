@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Manage Drives{% endblock %}
+{% block content %}
+<h2>Manage Placement Drives</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Company</th>
+        <th>Location</th>
+        <th>Package</th>
+        <th>Last Date</th>
+        <th>Status</th>
+        <th>Applicants</th>
+        <th>Actions</th>
+    </tr>
+    {% for d in drives %}
+    <tr>
+        <td>{{ d.id }}</td>
+        <td>{{ d.title }}</td>
+        <td>{{ d.company.name }}</td>
+        <td>{{ d.job_location }}</td>
+        <td>{{ d.package }}</td>
+        <td>{{ d.last_date }}</td>
+        <td>{{ d.status }}</td>
+        <td>{{ d.applications|length }}</td>
+        <td>
+            {% if d.status == 'pending' %}
+            <a href="{{ url_for('approve_drive', id=d.id) }}" class="btn">Approve</a>
+            <a href="{{ url_for('reject_drive', id=d.id) }}" class="btn">Reject</a>
+            {% endif %}
+            <a href="{{ url_for('admin_delete_drive', id=d.id) }}" class="btn"
+                onclick="return confirm('Are you sure you want to delete this drive?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% if not drives %}
+<p>No drives found.</p>
+{% endif %}
+{% endblock %}

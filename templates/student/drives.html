@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Placement Drives{% endblock %}
+{% block content %}
+<h2>All Placement Drives</h2>
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Company</th>
+        <th>Location</th>
+        <th>Package</th>
+        <th>Min CGPA</th>
+        <th>Last Date</th>
+        <th>Eligibility</th>
+        <th>Action</th>
+    </tr>
+    {% for d in drives %}
+    <tr>
+        <td>{{ d.title }}</td>
+        <td>{{ d.company.name }}</td>
+        <td>{{ d.job_location }}</td>
+        <td>{{ d.package }}</td>
+        <td>{{ d.min_cgpa }}</td>
+        <td>{{ d.last_date }}</td>
+        <td>{{ d.eligibility }}</td>
+        <td>
+            {% if d.id in applied_ids %}
+            <b>Applied</b>
+            {% elif student.cgpa < d.min_cgpa %} Not eligible {% else %} <a
+                href="{{ url_for('apply_drive', drive_id=d.id) }}" class="btn">Apply</a>
+                {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% if not drives %}
+<p>No drives are available at the moment.</p>
+{% endif %}
+{% endblock %}

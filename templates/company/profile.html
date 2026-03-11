@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Company Profile{% endblock %}
+{% block content %}
+<h2>Company Profile</h2>
+<form method="POST">
+    <div>
+        <label>Company Name</label>
+        <input type="text" name="company_name" value="{{ company.name }}" required>
+    </div>
+    <div>
+        <label>Website</label>
+        <input type="text" name="website" value="{{ company.website }}">
+    </div>
+    <div>
+        <label>About the Company</label>
+        <textarea name="description" rows="3">{{ company.about }}</textarea>
+    </div>
+    <div>
+        <label>HR Name</label>
+        <input type="text" name="hr_name" value="{{ company.hr_name }}" required>
+    </div>
+    <div>
+        <label>HR Email</label>
+        <input type="email" name="hr_email" value="{{ company.hr_email }}" required>
+    </div>
+    <div>
+        <label>HR Phone</label>
+        <input type="text" name="hr_phone" value="{{ company.hr_phone }}">
+    </div>
+    <button type="submit" class="btn">Save</button>
+</form>
+{% endblock %}

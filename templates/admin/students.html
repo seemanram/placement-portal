@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Manage Students{% endblock %}
+{% block content %}
+<h2>Manage Students</h2>
+<form method="GET">
+    <input type="text" name="search" placeholder="Search by name, roll no or phone" value="{{ search }}"
+        style="width:300px; display:inline;">
+    <button type="submit" class="btn">Search</button>
+</form>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Department</th>
+        <th>CGPA</th>
+        <th>Email</th>
+        <th>Blacklisted</th>
+        <th>Actions</th>
+    </tr>
+    {% for s in students %}
+    <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.full_name }}</td>
+        <td>{{ s.roll_number }}</td>
+        <td>{{ s.department }}</td>
+        <td>{{ s.cgpa }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ 'Yes' if s.is_blacklisted else 'No' }}</td>
+        <td>
+            <a href="{{ url_for('blacklist_student', id=s.id) }}" class="btn">
+                {{ 'Unblacklist' if s.is_blacklisted else 'Blacklist' }}
+            </a>
+            <a href="{{ url_for('delete_student', id=s.id) }}" class="btn"
+                onclick="return confirm('Delete?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% if not students %}
+<p>No students found.</p>
+{% endif %}
+{% endblock %}

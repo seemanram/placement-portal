@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Home - Campus Placement{% endblock %}
+{% block content %}
+
+<h1>Placement Portal</h1>
+<p>A system to manage placement drives between companies and students, with the institute acting as admin.</p>
+
+<h3>Who can use this?</h3>
+<ul>
+    <li><b>Students</b> - Register and apply to placement drives, track your application results</li>
+    <li><b>Companies</b> - Register your company, post job openings and select students</li>
+    <li><b>Admin (Institute)</b> - Approve companies and drives, manage all users</li>
+</ul>
+
+<br>
+<a href="{{ url_for('login') }}" class="btn">Login</a>
+&nbsp;
+<a href="{{ url_for('register') }}" class="btn">Create Account</a>
+
+{% endblock %}

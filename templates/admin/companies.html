@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Companies{% endblock %}
+{% block content %}
+
+<h2>Registered Companies</h2>
+
+<form method="GET" style="margin-bottom:15px;">
+    <input type="text" name="search" placeholder="Search by name or ID" value="{{ search }}"
+        style="width:250px; display:inline;">
+    <button type="submit" class="btn">Search</button>
+</form>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>HR Person</th>
+        <th>HR Email</th>
+        <th>Approval</th>
+        <th>Blacklisted?</th>
+        <th>Actions</th>
+    </tr>
+    {% for c in companies %}
+    <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.hr_name }}</td>
+        <td>{{ c.hr_email }}</td>
+        <td>{{ c.approval_status }}</td>
+        <td>{{ 'Yes' if c.is_blacklisted else 'No' }}</td>
+        <td>
+            {% if c.approval_status == 'pending' %}
+            <a href="{{ url_for('approve_company', id=c.id) }}" class="btn">Approve</a>
+            <a href="{{ url_for('reject_company', id=c.id) }}" class="btn">Reject</a>
+            {% endif %}
+            <a href="{{ url_for('blacklist_company', id=c.id) }}" class="btn">
+                {% if c.is_blacklisted %}Remove Blacklist{% else %}Blacklist{% endif %}
+            </a>
+            <a href="{{ url_for('delete_company', id=c.id) }}" class="btn"
+                onclick="return confirm('Are you sure you want to delete this company?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% if companies|length == 0 %}
+<p>No companies found matching your search.</p>
+{% endif %}
+
+{% endblock %}

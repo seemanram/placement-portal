@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>{% block title %}Campus Placement Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}" class="brand-logo">Campus Placement</a>
+        <div>
+            {% if current_user.is_authenticated %}
+            {% if current_user.role == 'admin' %}
+            <a href="{{ url_for('admin_dashboard') }}" class="nav-link">Home</a>
+            <a href="{{ url_for('admin_companies') }}" class="nav-link">Companies</a>
+            <a href="{{ url_for('admin_students') }}" class="nav-link">Students</a>
+            <a href="{{ url_for('admin_drives') }}" class="nav-link">Drives</a>
+            <a href="{{ url_for('admin_applications') }}" class="nav-link">Applications</a>
+            {% elif current_user.role == 'company' %}
+            <a href="{{ url_for('company_dashboard') }}" class="nav-link">Home</a>
+            <a href="{{ url_for('company_profile') }}" class="nav-link">My Profile</a>
+            <a href="{{ url_for('company_drives') }}" class="nav-link">My Drives</a>
+            {% elif current_user.role == 'student' %}
+            <a href="{{ url_for('student_dashboard') }}" class="nav-link">Home</a>
+            <a href="{{ url_for('student_profile') }}" class="nav-link">My Profile</a>
+            <a href="{{ url_for('student_drives') }}" class="nav-link">Browse Drives</a>
+            <a href="{{ url_for('student_applications') }}" class="nav-link">My Applications</a>
+            <a href="{{ url_for('student_history') }}" class="nav-link">History</a>
+            {% endif %}
+            <span class="username-text">Hi, {{ current_user.username }}</span>
+            <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="nav-link">Login</a>
+            <a href="{{ url_for('register') }}" class="nav-link">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with msgs = get_flashed_messages() %}
+        {% if msgs %}
+        {% for m in msgs %}
+        <div class="alert">{{ m }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>Campus Placement Portal &copy; 2026 | IITM</p>
+    </footer>
+
+</body>
+
+</html>
